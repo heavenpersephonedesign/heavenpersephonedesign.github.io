@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Heaven Persephone: creative portfolio. Brand identity, strategy and art direction.">
+<meta name="description" content="Heaven Persephone Design — creative ideas, strategy, brand identity, design and creative direction.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
-<title>Heaven Persephone</title>
+<title>Heaven Persephone Design</title>
 <style>
 @font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Imperial Script';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/imperial-script-latin-400-normal.woff2) format('woff2')}
@@ -367,8 +367,9 @@ body:not(.rm) main{visibility:hidden}
   <section class="about" id="about">
     <h2 class="reveal"><span class="hi">Hi! I’m</span><img class="wm" alt="Heaven Persephone" width="1200" height="533" src="assets/7f1daf22.webp"></h2>
     <div class="reveal">
-      <p class="t sm">Bring me a problem, an opportunity or a half-formed thought scribbled on a napkin. I’ll bring the questions, the concepts and the ‘what ifs?’.</p>
-      <p class="t sm">From creative strategy and big ideas to brand identity, design and creative direction, I help turn possibilities into purposeful, memorable creative work.</p>
+      <p class="t sm">I’m Heaven. I’m a creative with a slightly unhealthy obsession with asking ‘what if?’ and ‘why not?’</p>
+      <p class="t sm">Pre-Shift I was an aspiring brand designer &amp; strategist, but I’ve realised I’m probably more intrigued by the ideas that happen before anyone opens Illustrator. The unexpected concepts, the ridiculous possibilities that might actually be brilliant, and the question of how far you can take an idea.</p>
+      <p class="t sm">I love creativity with personality, but I’m equally interested in who it’s for and why they’d care. Because a brilliant idea is only brilliant if it means something to someone.</p>
       <span class="badge">D&amp;AD Shift London · 2026 Cohort</span>
     </div>
   </section>
@@ -1259,7 +1260,7 @@ const TESTIMONIALS = [
   document.querySelectorAll('#logowall .mq').forEach((row,i)=>{
     const track=row.firstElementChild; if(!lsets[i].length){ row.style.display='none'; return; }
     const half=(clone,reps)=>{ const h=document.createElement('div'); h.className='half'; if(clone) h.setAttribute('aria-hidden','true');
-      for(let r=0;r<reps;r++) lsets[i].forEach(l=>{ const im=new Image(); im.src=l.src; im.alt=(clone||r)?'':l.n; im.draggable=false; im.style.setProperty('--k',Math.min(1,Math.max(.6,2.3/(l.w/l.h))).toFixed(2)); if(clone||r) im.setAttribute('aria-hidden','true'); h.appendChild(im); });
+      for(let r=0;r<reps;r++) lsets[i].forEach(l=>{ const im=new Image(); im.src=l.src; im.alt=(clone||r)?'':l.n; im.loading='lazy'; im.decoding='async'; im.draggable=false; im.style.setProperty('--k',Math.min(1,Math.max(.6,2.3/(l.w/l.h))).toFixed(2)); if(clone||r) im.setAttribute('aria-hidden','true'); h.appendChild(im); });
       return h; };
     if(reduce){ row.classList.add('still'); track.appendChild(half(false,1)); }
     else { track.appendChild(half(false,3)); track.appendChild(half(true,3)); }
@@ -1344,13 +1345,14 @@ const sfPick=()=>{const r=Math.random();return r<.40?SFC[0]:r<.72?SFC[1]:SFC[2];
 const sfVy=z=>(-18+140*Math.pow(z,1.5))/1080;
 const sfD=[],sfS=[];
 (function(){const k=Math.max(.3,Math.min(1,innerWidth*innerHeight/2073600));
-  for(let i=0;i<Math.round(1300*k);i++){const z=Math.pow(Math.random(),1.4);sfD.push({x:Math.random(),y:Math.random(),z:z,r:.7+2.3*z*(.6+Math.random()*.6),c:sfPick(),ph:Math.random()*6.283,vy:sfVy(z)});}
-  for(let i=0;i<Math.round(70*k);i++){const z=Math.pow(Math.random(),1.1);sfS.push({x:Math.random(),y:Math.random(),z:z,r:(16+Math.random()*22)*(.55+.95*z),c:Math.random()<.5?SFC[0]:(Math.random()<.6?SFC[1]:SFC[2]),ph:Math.random()*6.283,vy:sfVy(z)});}
+  for(let i=0;i<Math.round(700*k);i++){const z=Math.pow(Math.random(),1.4);sfD.push({x:Math.random(),y:Math.random(),z:z,r:.7+2.3*z*(.6+Math.random()*.6),c:sfPick(),ph:Math.random()*6.283,vy:sfVy(z)});}
+  for(let i=0;i<Math.round(35*k);i++){const z=Math.pow(Math.random(),1.1);sfS.push({x:Math.random(),y:Math.random(),z:z,r:(16+Math.random()*22)*(.55+.95*z),c:Math.random()<.5?SFC[0]:(Math.random()<.6?SFC[1]:SFC[2]),ph:Math.random()*6.283,vy:sfVy(z)});}
 })();
-let sfT=performance.now();
+let sfT=performance.now(), sfDraw=0;
 function sfStep(p,dt){p.y+=p.vy*dt;if(p.vy>0&&p.y>1.03){p.y=-.03;p.x=Math.random();}else if(p.vy<0&&p.y<-.03){p.y=1.03;p.x=Math.random();}}
-(function aloop(){ requestAnimationFrame(aloop); if(reduce) return;
-  const now=performance.now(),dt=Math.min((now-sfT)/1000,.05); sfT=now;
+(function aloop(){ requestAnimationFrame(aloop); if(reduce || document.hidden) return;
+  const now=performance.now(); if(now-sfDraw<1000/30) return; sfDraw=now;
+  const dt=Math.min((now-sfT)/1000,.05); sfT=now;
   const w=innerWidth,h=innerHeight,u=Math.max(.55,w/1920),t=now/1000;
   actx.clearRect(0,0,w,h); actx.shadowBlur=0;
   for(const d of sfD){ sfStep(d,dt);
